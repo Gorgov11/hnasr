@@ -713,7 +713,7 @@ export default function HassanNasrCV() {
         body: JSON.stringify({ text, targetLanguage: targetLang })
       });
       const data = await response.json();
-      return data.translatedText;
+      return response.ok && typeof data.translatedText === 'string' && data.translatedText.trim() ? data.translatedText : text;
     } catch (error) {
       console.error('Translation error:', error);
       return text;
@@ -738,7 +738,7 @@ export default function HassanNasrCV() {
         body: JSON.stringify({ message: userMessage })
       });
       const data = await response.json();
-      setChatMessages(prev => [...prev, { role: 'assistant', content: data.response }]);
+      setChatMessages(prev => [...prev, { role: 'assistant', content: response.ok && typeof data.response === 'string' ? data.response : 'The AI assistant is currently unavailable. Please contact hello@hnasr.com.' }]);
     } catch (error) {
       console.error('Chat error:', error);
       setChatMessages(prev => [...prev, { role: 'assistant', content: 'Sorry, I encountered an error. Please try again.' }]);
@@ -809,6 +809,7 @@ export default function HassanNasrCV() {
         body: JSON.stringify({ content: portfolioContent })
       });
       const data = await response.json();
+      if (!response.ok || typeof data.optimizedContent !== 'string') { window.open(LINKS.resume, '_blank', 'noopener,noreferrer'); return; }
       
       // Create a temporary div with optimized content for printing using safe DOM methods
       const printDiv = document.createElement('div');
