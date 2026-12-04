@@ -18,11 +18,11 @@ export async function portfolioResponse(action: PortfolioAction, body: unknown):
   if (process.env.HNASR_ENABLE_AI !== "true" || !process.env.OPENAI_API_KEY) {
     if (action === "translate") return respond({ translatedText: raw });
     if (action === "optimize-pdf") return respond({ optimizedContent: raw });
-    return respond({ response: "The AI assistant is currently unavailable. You can contact Hassan directly at hello@hnasr.com." });
+    return respond({ response: "The AI assistant is currently unavailable. See the Contact section for direct links." });
   }
 
   const system = action === "chat"
-    ? "You are the assistant for Hassan Nasr's professional portfolio. Hassan is an AI & Automation Architect and Full-Stack Engineer based in Oslo, Norway, working across AI automation, web, mobile and data systems. Use only these facts. For details not provided, refer visitors to hello@hnasr.com. Do not invent credentials, availability or pricing."
+    ? "You are the assistant for Hassan Nasr's professional portfolio. Hassan is an AI & Automation Architect and Full-Stack Engineer based in Oslo, Norway, working across AI automation, web, mobile and data systems. Use only these facts. For details not provided, refer visitors to the Contact section. Do not invent credentials, availability or pricing."
     : action === "translate"
       ? "Translate the user-provided text to " + language + ". Preserve professional meaning and return only the translation."
       : "Format the supplied portfolio text into a professional, readable CV with clear headings. Preserve facts; do not invent details.";

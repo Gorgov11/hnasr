@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence, useScroll, useTransform, useInView } from "framer-motion";
-import { Mail, Github, Linkedin, MapPin, Download, Sun, Moon, ExternalLink, Phone, Menu, X, MessageCircle, Globe, Send } from "lucide-react";
+import { Github, Linkedin, MapPin, Download, Sun, Moon, ExternalLink, Phone, Menu, X, MessageCircle, Globe, Send } from "lucide-react";
 import { LogoLoop } from "./LogoLoop";
 import MagicBento from "./MagicBento";
 import Hyperspeed from "./Hyperspeed";
@@ -33,7 +33,7 @@ import skillsInfographic from "@assets/generated_images/Technical_skills_infogra
  *
  * ✅ How to personalize quickly:
  * 1) Edit the PROFILE, LINKS, SKILLS, EXPERIENCE, PROJECTS, and EDUCATION constants.
- * 2) Replace placeholder links (LinkedIn, GitHub, Email, Phone) with your details.
+ * 2) Replace placeholder links (LinkedIn, GitHub, Phone) with your details.
  * 3) Optional: drop a PDF resume in your site root as "/HassanNasr_CV.pdf" or adjust the href.
  * 4) Want a static HTML export? Ask me and I'll produce one.
  */
@@ -49,7 +49,6 @@ const PROFILE = {
 };
 
 const LINKS = {
-  email: "mailto:hello@hnasr.com",
   phone: "tel:+4792942017",
   linkedin: "https://www.linkedin.com/in/hassan-o-nasr/",
   github: "https://github.com/Gorgov11",
@@ -594,100 +593,6 @@ function GhostButton({ children, className = "", ...props }: any) {
   );
 }
 
-function ContactForm() {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
-      ...prev,
-      [e.target.name]: e.target.value
-    }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    setIsSubmitting(false);
-    setSubmitStatus('success');
-    setFormData({ name: '', email: '', message: '' });
-    
-    // Reset status after 3 seconds
-    setTimeout(() => setSubmitStatus('idle'), 3000);
-  };
-
-  return (
-    <form className="mt-4 grid gap-3" onSubmit={handleSubmit} data-testid="form-contact">
-      <motion.input 
-        className="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white/70 dark:bg-white/5 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all" 
-        placeholder="Your name" 
-        name="name" 
-        value={formData.name}
-        onChange={handleInputChange}
-        required 
-        data-testid="input-contact-name"
-        whileFocus={{ scale: 1.02 }}
-      />
-      <motion.input 
-        className="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white/70 dark:bg-white/5 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all" 
-        placeholder="Email" 
-        type="email" 
-        name="email" 
-        value={formData.email}
-        onChange={handleInputChange}
-        required 
-        data-testid="input-contact-email"
-        whileFocus={{ scale: 1.02 }}
-      />
-      <motion.textarea 
-        className="min-h-[120px] w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white/70 dark:bg-white/5 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all resize-none" 
-        placeholder="Project details" 
-        name="message" 
-        value={formData.message}
-        onChange={handleInputChange}
-        required 
-        data-testid="input-contact-message"
-        whileFocus={{ scale: 1.02 }}
-      />
-      <motion.button 
-        className="inline-flex items-center justify-center rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all" 
-        type="submit" 
-        disabled={isSubmitting}
-        data-testid="button-contact-submit"
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
-      >
-        {isSubmitting ? (
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-            Sending...
-          </div>
-        ) : (
-          'Send Message'
-        )}
-      </motion.button>
-      
-      <AnimatePresence>
-        {submitStatus === 'success' && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="text-sm text-green-600 dark:text-green-400 font-medium"
-          >
-            ✅ Message sent successfully! I'll get back to you soon.
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </form>
-  );
-}
-
 // ------------------------------- PAGE ------------------------------- //
 export default function HassanNasrCV() {
   const [theme, toggleTheme] = useTheme();
@@ -738,10 +643,10 @@ export default function HassanNasrCV() {
         body: JSON.stringify({ message: userMessage })
       });
       const data = await response.json();
-      setChatMessages(prev => [...prev, { role: 'assistant', content: response.ok && typeof data.response === 'string' ? data.response : 'The AI assistant is currently unavailable. Please contact hello@hnasr.com.' }]);
+      setChatMessages(prev => [...prev, { role: 'assistant', content: response.ok && typeof data.response === 'string' ? data.response : 'The AI assistant is currently unavailable. See the Contact section for direct links.' }]);
     } catch (error) {
       console.error('Chat error:', error);
-      setChatMessages(prev => [...prev, { role: 'assistant', content: 'Sorry, I encountered an error. Please try again.' }]);
+      setChatMessages(prev => [...prev, { role: 'assistant', content: 'The AI assistant is currently unavailable. See the Contact section for direct links.' }]);
     } finally {
       setIsChatLoading(false);
     }
@@ -1046,9 +951,6 @@ export default function HassanNasrCV() {
               transition={{ delay: 0.2, duration: 0.6 }}
               className="mt-8 flex flex-wrap gap-3"
             >
-              <a href={LINKS.email} className="inline-flex items-center gap-2 rounded-xl bg-gray-900 text-white px-4 py-2 text-sm font-semibold hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-100 transition" data-testid="button-email">
-                <Mail size={18} /> Email
-              </a>
               {LINKS.phone && (
                 <a href={LINKS.phone} className="inline-flex items-center gap-2 rounded-xl border border-gray-300 dark:border-gray-700 px-4 py-2 text-sm font-semibold hover:bg-white/60 dark:hover:bg-white/10 transition" data-testid="button-phone">
                   <Phone size={18} /> Call
@@ -1709,19 +1611,19 @@ export default function HassanNasrCV() {
       {/* CONTACT */}
       <Section id="contact" title="Contact" subtitle="Let's build something valuable.">
         <div className="grid gap-6 md:grid-cols-2">
-          <Card className="p-6" data-testid="card-contact-form">
+          <Card className="p-6" data-testid="card-contact-direct">
             <h3 className="text-base font-semibold">Get in touch</h3>
-            <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">I typically respond within 1–2 business days.</p>
-            <ContactForm />
+            <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">For consulting, workshops, or partnerships, get in touch on LinkedIn.</p>
+            <a href={LINKS.linkedin} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700" data-testid="link-contact-linkedin">
+              <Linkedin size={18} /> Message Hassan on LinkedIn <ExternalLink size={16} />
+            </a>
           </Card>
           <Card className="p-6" data-testid="card-contact-links">
             <h3 className="text-base font-semibold">Direct links</h3>
             <div className="mt-4 grid gap-3 text-sm">
-              <a className="inline-flex items-center gap-2 hover:underline" href={LINKS.email} data-testid="link-contact-email"><Mail size={18} /> {LINKS.email.replace("mailto:", "")}</a>
               {LINKS.phone && (
                 <a className="inline-flex items-center gap-2 hover:underline" href={LINKS.phone} data-testid="link-contact-phone"><Phone size={18} /> {LINKS.phone.replace("tel:", "")}</a>
               )}
-              <a className="inline-flex items-center gap-2 hover:underline" href={LINKS.linkedin} target="_blank" rel="noreferrer" data-testid="link-contact-linkedin"><Linkedin size={18} /> LinkedIn</a>
               <a className="inline-flex items-center gap-2 hover:underline" href={LINKS.github} target="_blank" rel="noreferrer" data-testid="link-contact-github"><Github size={18} /> GitHub</a>
             </div>
             <div className="mt-6">
